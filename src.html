@@ -318,7 +318,7 @@
       }
     </style>
     <script type="text/javascript" src="https://unpkg.com/parse@3.4.4/dist/parse.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/gh/Parking-Master/Gametime.js-2.0@latest/gametime.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/Parking-Master/Gametime.js-4.0@latest/gametime.js"></script>
     <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
     <!-- <script src="https://cdn.jsdelivr.net/gh/Parking-Master/Gametime.js@latest/js/username-generator.min.js"></script> -->
   </head>
@@ -374,7 +374,6 @@
     <script src="https://parking-master.github.io/FPS3/js/GLTFLoader.min.js"></script>
     <script src="https://parking-master.github.io/FPS3/js/fflate.min.js"></script>
     <script src="https://cdn.jsdelivr.net/gh/alvaromontoro/gamecontroller.js@latest/dist/gamecontroller.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/gh/Parking-Master/Gametime.js-2.0@latest/gametime.js"></script>
     <audio id="gunsound-pistol" src="sounds/guns/colt_m1911.mp3"></audio>
     <audio id="gunsound-rifle" src="sounds/guns/default_rifle.mp3"></audio>
     <audio id="gunsound-uzi" src="sounds/guns/uzi.mp3"></audio>
@@ -607,7 +606,7 @@
         currentWeaponPosition = "primary";
         loadout = fixedLoadout;
         currentWeapon = fixedLoadout[0];
-        for(let i=0;i<2;i++){gametime.run("endPlayerWalk",[camera.position.x+","+camera.position.y+","+camera.position.z+","+camera.rotation.x+","+camera.rotation.y+","+camera.rotation.z+","+gametime.user.position])}
+        for(let i=0;i<2;i++){gametime.run("endPlayerWalk",[camera.position.x+","+camera.position.y+","+camera.position.z+","+camera.rotation.x+","+camera.rotation.y+","+camera.rotation.z+","+gametime.player.position])}
         controls.isLocked = true;
         walkAxisYLocked = true;
         scene.add(gun);
@@ -641,7 +640,7 @@
       function GameOver() {
         if (score1 >= setScore || score2 >= setScore) {
           document.querySelector("#game-over").play();
-          if (score1 >= setScore && gametime.user.position == 1 || score2 >= setScore && gametime.user.position == 2) {
+          if (score1 >= setScore && gametime.player.position == 1 || score2 >= setScore && gametime.player.position == 2) {
             swal({
               title: "Game over",
               text: "You win!",
@@ -650,7 +649,7 @@
               closeOnSpaceKey: false,
               closeOnClickOutside: false
             }).then(() => {
-              location.replace("/?e="+(gametime.user.position==1?score1:score2).toString());
+              location.replace("/?e="+(gametime.player.position==1?score1:score2).toString());
             });
           } else {
             swal({
@@ -670,24 +669,10 @@
       }
       primaryRoundsDefault = primaryRounds;
       secondaryRoundsDefault = secondaryRounds;
-      function throwGrenade(){let b=0;"undefined"==typeof grenade||grenadesLeft<=0||!canThrowGrenade||(canThrowGrenade=!1,grenadesLeft--,grenade.position.copy(camera.position),grenade.rotation.copy(camera.rotation),grenade.scale.set(.2,.2,.2),(()=>{let e,a=grenade.clone();scene.add(a),a.updateMatrix(),a.translateZ(-.5);let t=setInterval((()=>{map.traverse((n=>{collision(a,n)&&n instanceof THREE.Mesh&&n!=gun&&n!=a&&(currentMap=="GHOST"?(!n.name.includes("scene")&&!n.name.includes("Scene")&&!n.name.includes("root")&&!n.name.includes("Root")&&!/Sketchfab_model|BLD_L_gedungA_part1_1|BLD_L_gedungA_part2_2|Object_6|Object_8|Object_62|BAKE_29/gi.test(n.name)):true)&&n instanceof THREE.Mesh&&(()=>{let g=document.querySelector("#ricochet"+(Math.floor(Math.random()*3)+1)).cloneNode();let u=(1-(distanceTo(a.position,camera.position)/5));((u<=0&&(u=0)),(u>=1&&(u=1)));g.volume=u;g.play();return true})()&&((n.name.includes("Container")||n.name.includes("Warthog"))&&console.log(n),e=n,(()=>{let e=.1,t=setInterval((()=>{map.traverse((e=>{collision(a,e)&&(currentMap=="GHOST"?(!e.name.includes("scene")&&!e.name.includes("Scene")&&!e.name.includes("root")&&!e.name.includes("Root")&&!/Sketchfab_model|BLD_L_gedungA_part1_1|BLD_L_gedungA_part2_2|Object_6|Object_8|Object_62|BAKE_29/gi.test(e.name)):true)&&e instanceof THREE.Mesh&&e!=gun&&e!=a&&e instanceof THREE.Mesh&&(()=>{let g=document.querySelector("#ricochet"+(Math.floor(Math.random()*3)+1)).cloneNode();let u=(1-(distanceTo(a.position,camera.position)/5));((u<=0&&(u=0)),(u>=1&&(u=1)));g.volume=u;g.play();return true})()&&(console.log(e),(()=>{let e=.1,t=setInterval((()=>{map.traverse((e=>{collision(a,e)&&e instanceof THREE.Mesh&&(currentMap=="GHOST"?(!e.name.includes("scene")&&!e.name.includes("Scene")&&!e.name.includes("root")&&!e.name.includes("Root")&&!/Sketchfab_model|BLD_L_gedungA_part1_1|BLD_L_gedungA_part2_2|Object_6|Object_8|Object_62|BAKE_29/gi.test(e.name)):true)&&e!=gun&&e!=a&&e instanceof THREE.Mesh&&(()=>{let g=document.querySelector("#ricochet"+(Math.floor(Math.random()*3)+1)).cloneNode();let u=(1-(distanceTo(a.position,camera.position)/5));((u<=0&&(u=0)),(u>=1&&(u=1)));g.volume=u;g.play();return true})()&&clearInterval(t)})),e+=-.001,a.translateY(e)}))})(),clearInterval(t))})),e+=-.001,a.translateY(e)}))})(),setTimeout((()=>{let e=new THREE.Mesh(new THREE.CircleGeometry(2,30),new THREE.MeshBasicMaterial({color:16777215,map:(new THREE.TextureLoader).load("images/textures/explosion.png"),transparent:!0}));let g=document.querySelector("#grenade_explosion").cloneNode();let u=(1-(distanceTo(a.position,camera.position)/5))+.2;((u<=0&&(u=.2)),(u>=1&&(u=1)));g.volume=u;g.play();scene.remove(a),e.position.copy(a.position),e.rotation.copy(a.rotation),a.updateMatrix(),e.translateY(2),(()=>{let e=new THREE.Mesh(new THREE.CircleGeometry(4,30),new THREE.MeshBasicMaterial({map:textures["smoke"],transparent:!0}));e.position.copy(a.position),e.rotation.copy(a.rotation),e.updateMatrix(),e.lookAt(camera.position),e.translateY(1);let t=setInterval((()=>{e.translateY(.0025),e.material.opacity<0||(e.material.opacity+=-.0025)}));setTimeout((()=>clearInterval(t)),10000)})(),e.lookAt(camera.position),scene.add(e);let t=setInterval((()=>{distanceTo(camera.position,e.position)<=4?(gametime.run("eleminate",[gametime.user.position]),document.querySelector("#hiteffect").style.opacity=1,setTimeout(()=>{document.querySelector("#hiteffect").style.opacity=0},1000)):(distanceTo(otherPlayer.position,e.position)<=4&&gametime.run("eleminate",[1==gametime.user.position?2:1])),e.material.opacity<=0?(clearInterval(t),scene.remove(e)):(e.scale.set(e.scale.x+.3,e.scale.y+.3,e.scale.z+.3),e.material.opacity+=-.05)}))}),2e3),clearInterval(t))})),b+=.001,a.translateZ(-.1),a.position.y+=(-b)}))})(),setTimeout((()=>{canThrowGrenade=!0}),750))}grenadesLeft=setGrenades,canThrowGrenade=!0;(new THREE.GLTFLoader).load("models/weapons/grenades/frag.glb",(e)=>{grenade=e.scene});
+      function throwGrenade(){let b=0;"undefined"==typeof grenade||grenadesLeft<=0||!canThrowGrenade||(canThrowGrenade=!1,grenadesLeft--,grenade.position.copy(camera.position),grenade.rotation.copy(camera.rotation),grenade.scale.set(.2,.2,.2),(()=>{let e,a=grenade.clone();scene.add(a),a.updateMatrix(),a.translateZ(-.5);let t=setInterval((()=>{map.traverse((n=>{collision(a,n)&&n instanceof THREE.Mesh&&n!=gun&&n!=a&&(currentMap=="GHOST"?(!n.name.includes("scene")&&!n.name.includes("Scene")&&!n.name.includes("root")&&!n.name.includes("Root")&&!/Sketchfab_model|BLD_L_gedungA_part1_1|BLD_L_gedungA_part2_2|Object_6|Object_8|Object_62|BAKE_29/gi.test(n.name)):true)&&n instanceof THREE.Mesh&&(()=>{let g=document.querySelector("#ricochet"+(Math.floor(Math.random()*3)+1)).cloneNode();let u=(1-(distanceTo(a.position,camera.position)/5));((u<=0&&(u=0)),(u>=1&&(u=1)));g.volume=u;g.play();return true})()&&((n.name.includes("Container")||n.name.includes("Warthog"))&&console.log(n),e=n,(()=>{let e=.1,t=setInterval((()=>{map.traverse((e=>{collision(a,e)&&(currentMap=="GHOST"?(!e.name.includes("scene")&&!e.name.includes("Scene")&&!e.name.includes("root")&&!e.name.includes("Root")&&!/Sketchfab_model|BLD_L_gedungA_part1_1|BLD_L_gedungA_part2_2|Object_6|Object_8|Object_62|BAKE_29/gi.test(e.name)):true)&&e instanceof THREE.Mesh&&e!=gun&&e!=a&&e instanceof THREE.Mesh&&(()=>{let g=document.querySelector("#ricochet"+(Math.floor(Math.random()*3)+1)).cloneNode();let u=(1-(distanceTo(a.position,camera.position)/5));((u<=0&&(u=0)),(u>=1&&(u=1)));g.volume=u;g.play();return true})()&&(console.log(e),(()=>{let e=.1,t=setInterval((()=>{map.traverse((e=>{collision(a,e)&&e instanceof THREE.Mesh&&(currentMap=="GHOST"?(!e.name.includes("scene")&&!e.name.includes("Scene")&&!e.name.includes("root")&&!e.name.includes("Root")&&!/Sketchfab_model|BLD_L_gedungA_part1_1|BLD_L_gedungA_part2_2|Object_6|Object_8|Object_62|BAKE_29/gi.test(e.name)):true)&&e!=gun&&e!=a&&e instanceof THREE.Mesh&&(()=>{let g=document.querySelector("#ricochet"+(Math.floor(Math.random()*3)+1)).cloneNode();let u=(1-(distanceTo(a.position,camera.position)/5));((u<=0&&(u=0)),(u>=1&&(u=1)));g.volume=u;g.play();return true})()&&clearInterval(t)})),e+=-.001,a.translateY(e)}))})(),clearInterval(t))})),e+=-.001,a.translateY(e)}))})(),setTimeout((()=>{let e=new THREE.Mesh(new THREE.CircleGeometry(2,30),new THREE.MeshBasicMaterial({color:16777215,map:(new THREE.TextureLoader).load("images/textures/explosion.png"),transparent:!0}));let g=document.querySelector("#grenade_explosion").cloneNode();let u=(1-(distanceTo(a.position,camera.position)/5))+.2;((u<=0&&(u=.2)),(u>=1&&(u=1)));g.volume=u;g.play();scene.remove(a),e.position.copy(a.position),e.rotation.copy(a.rotation),a.updateMatrix(),e.translateY(2),(()=>{let e=new THREE.Mesh(new THREE.CircleGeometry(4,30),new THREE.MeshBasicMaterial({map:textures["smoke"],transparent:!0}));e.position.copy(a.position),e.rotation.copy(a.rotation),e.updateMatrix(),e.lookAt(camera.position),e.translateY(1);let t=setInterval((()=>{e.translateY(.0025),e.material.opacity<0||(e.material.opacity+=-.0025)}));setTimeout((()=>clearInterval(t)),10000)})(),e.lookAt(camera.position),scene.add(e);let t=setInterval((()=>{distanceTo(camera.position,e.position)<=4?(gametime.run("eleminate",[gametime.player.position]),document.querySelector("#hiteffect").style.opacity=1,setTimeout(()=>{document.querySelector("#hiteffect").style.opacity=0},1000)):(distanceTo(otherPlayer.position,e.position)<=4&&gametime.run("eleminate",[1==gametime.player.position?2:1])),e.material.opacity<=0?(clearInterval(t),scene.remove(e)):(e.scale.set(e.scale.x+.3,e.scale.y+.3,e.scale.z+.3),e.material.opacity+=-.05)}))}),2e3),clearInterval(t))})),b+=.001,a.translateZ(-.1),a.position.y+=(-b)}))})(),setTimeout((()=>{canThrowGrenade=!0}),750))}grenadesLeft=setGrenades,canThrowGrenade=!0;(new THREE.GLTFLoader).load("models/weapons/grenades/frag.glb",(e)=>{grenade=e.scene});
       /* Gametime.js event variables */
       gametime.set("key", "pub-c-61965947-3f17-4d68-97f4-7ff836c75b3e", "sub-c-5ebee0f0-c27d-48c1-bd20-4d167102bcc7");
       gametime.set("channel", new URLSearchParams(location.search).get("lobby")||(error(404)));
-      gametime.make("leftGame");
-      gametime.make("playerWalk");
-      gametime.make("moveWarthog");
-      gametime.make("endPlayerWalk");
-      gametime.make("playerRotate");
-      gametime.make("hit");
-      gametime.make("eleminate");
-      gametime.make("respawn");
-      gametime.make("selectCharacter");
-      gametime.make("playerJump");
-      gametime.make("pickupWeapon");
-      gametime.make("shot");
-      gametime.make("connect");
-      gametime.make("syncCountdown");
       countdown = false;
       gametime.on("moveWarthog", function(data) {
         let player = data.split(",")[0];
@@ -698,7 +683,7 @@
         let rotx = data.split(",")[5];
         let roty = data.split(",")[6];
         let rotz = data.split(",")[7];
-        if (player == gametime.user.position) {
+        if (player == gametime.player.position) {
           return;
         }
         warthogs[warthog].position.set(posx, posy, posz);
@@ -722,17 +707,17 @@
         scene.remove(ordinances[e]);
       });
       gametime.on("syncCountdown", function(d) {
-        d != gametime.user.position && (countdown = true);
+        d != gametime.player.position && (countdown = true);
       });
       gametime.on("shot", function(data) {
         let player = data.split(",")[4];
         let wpn = data.split(",")[0];
         let epos = {x:data.split(",")[1]-0,y:data.split(",")[2]-0,z:data.split(",")[3]-0};
-        if (player == gametime.user.position) {
+        if (player == gametime.player.position) {
           return;
         }
         if (wpn == "rocket" || wpn == "railgun") {
-          (()=>{let gun=otherPlayer;let y=new THREE.Mesh(new THREE.CylinderGeometry(.1,.1,1),new THREE.MeshPhongMaterial({color:0x555555,shininess:1}));y.castShadow=true,y.receiveShadow=true,y.position.copy(gun.position),y.rotation.copy(gun.rotation),y.updateMatrix(),y.rotateY(.075),y.rotateX(Math.PI/2),y.translateY(-2),y.translateZ(-.65),y.translateX(.2);let f=setInterval(()=>{map.traverse((x)=>{if(collision(y,x)&&x!=gun&&(currentMap=="GHOST"?(!x.name.includes("scene")&&!x.name.includes("Scene")&&!x.name.includes("root")&&!x.name.includes("Root")&&!/Sketchfab_model|BLD_L_gedungA_part1_1|BLD_L_gedungA_part2_2|Object_6|Object_8|Object_62|BAKE_29/gi.test(x.name)):true)&&(!x.name.includes("scene")&&!x.name.includes("Scene"))&&x!=y&&x!=camera&&x.isObject3D){console.log(x),scene.remove(y),(()=>{let e=new THREE.Mesh(new THREE.CircleGeometry(2,30),new THREE.MeshBasicMaterial({color:16777215,map:(new THREE.TextureLoader).load("images/textures/explosion.png"),transparent:!0}));scene.add(e);let g=document.querySelector("#grenade_explosion").cloneNode();(distanceTo(camera.position,y.position)<=4?(gametime.run("eleminate",[gametime.user.position]),document.querySelector("#hiteffect").style.opacity=1):(distanceTo(otherPlayer.position,y.position)<=4&&gametime.run("eleminate",[gametime.user.position==1?2:1])));let u=(1-(distanceTo(y.position,camera.position)/5))+.2;((u<=0&&(u=.2)),(u>=1&&(u=1)));g.volume=u;g.play();e.position.copy(y.position),e.updateMatrix(),e.lookAt(camera.position),e.translateY(2);let t=setInterval((()=>{e.translateY(.005),e.scale.set(e.scale.x+.3,e.scale.y+.3,e.scale.z+.3),e.material.opacity<0||(e.material.opacity+=-.1)}))})(),clearInterval(f)}});y.translateY(-1)});wpn=="rocket"&&scene.add(y)})();
+          (()=>{let gun=otherPlayer;let y=new THREE.Mesh(new THREE.CylinderGeometry(.1,.1,1),new THREE.MeshPhongMaterial({color:0x555555,shininess:1}));y.castShadow=true,y.receiveShadow=true,y.position.copy(gun.position),y.rotation.copy(gun.rotation),y.updateMatrix(),y.rotateY(.075),y.rotateX(Math.PI/2),y.translateY(-2),y.translateZ(-.65),y.translateX(.2);let f=setInterval(()=>{map.traverse((x)=>{if(collision(y,x)&&x!=gun&&(currentMap=="GHOST"?(!x.name.includes("scene")&&!x.name.includes("Scene")&&!x.name.includes("root")&&!x.name.includes("Root")&&!/Sketchfab_model|BLD_L_gedungA_part1_1|BLD_L_gedungA_part2_2|Object_6|Object_8|Object_62|BAKE_29/gi.test(x.name)):true)&&(!x.name.includes("scene")&&!x.name.includes("Scene"))&&x!=y&&x!=camera&&x.isObject3D){console.log(x),scene.remove(y),(()=>{let e=new THREE.Mesh(new THREE.CircleGeometry(2,30),new THREE.MeshBasicMaterial({color:16777215,map:(new THREE.TextureLoader).load("images/textures/explosion.png"),transparent:!0}));scene.add(e);let g=document.querySelector("#grenade_explosion").cloneNode();(distanceTo(camera.position,y.position)<=4?(gametime.run("eleminate",[gametime.player.position]),document.querySelector("#hiteffect").style.opacity=1):(distanceTo(otherPlayer.position,y.position)<=4&&gametime.run("eleminate",[gametime.player.position==1?2:1])));let u=(1-(distanceTo(y.position,camera.position)/5))+.2;((u<=0&&(u=.2)),(u>=1&&(u=1)));g.volume=u;g.play();e.position.copy(y.position),e.updateMatrix(),e.lookAt(camera.position),e.translateY(2);let t=setInterval((()=>{e.translateY(.005),e.scale.set(e.scale.x+.3,e.scale.y+.3,e.scale.z+.3),e.material.opacity<0||(e.material.opacity+=-.1)}))})(),clearInterval(f)}});y.translateY(-1)});wpn=="rocket"&&scene.add(y)})();
         }
         document.body.appendChild(gunsounds[wpn].cloneNode()).play();
         (()=>{let e=new THREE.Mesh(new THREE.CircleGeometry(.05,20),new THREE.MeshBasicMaterial({map:textures["hole"],transparent:true}));e.position.set(epos.x,epos.y,epos.z),e.updateMatrix(),e.lookAt(camera.position),scene.add(e),setTimeout(()=>scene.remove(e),100)})();
@@ -749,7 +734,7 @@
       });
       gametime.on("respawn", function(data) {
         let player = data.split(",")[0];
-        if (player == gametime.user.position) {
+        if (player == gametime.player.position) {
           return;
         }
         let x = data.split(",")[1];
@@ -769,16 +754,16 @@
         hasDied = true;
         setTimeout(() => { hasDied = false }, 5000);
         document.querySelector("#death3").play();
-        if (player != gametime.user.position) {
+        if (player != gametime.player.position) {
           GameOver();
           scene.remove(otherPlayer);
           switchToDeath(otherPlayer);
           otherPlayer.position.y = 1000000;
-          gametime.user.position == 1 && !r ? (score1++, r = true) : (score2++, r = true);
+          gametime.player.position == 1 && !r ? (score1++, r = true) : (score2++, r = true);
           return;
         }
         camera.position.y = 1000000;
-        gametime.user.position == 1 && !r ? (score2++, r = true) : (score1++, r = true);
+        gametime.player.position == 1 && !r ? (score2++, r = true) : (score1++, r = true);
         switchToDeath(camera);
         let t = 5;
         let spawnPoint = respawnPoints[Math.floor(Math.random() * respawnPoints.length)];
@@ -792,19 +777,19 @@
           closeOnClickOutside: false
         });
         let i = setInterval(() => {
-          t <= 0 ? (clearInterval(i), respawn(spawnPoint), gametime.run("respawn", [gametime.user.position + "," + otherSpawnPoint.join(",")])) : t--;
+          t <= 0 ? (clearInterval(i), respawn(spawnPoint), gametime.run("respawn", [gametime.player.position + "," + otherSpawnPoint.join(",")])) : t--;
           document.querySelector(".swal-text").textContent = "You will respawn in " + t + " seconds...";
         }, 1000);
       });
       gametime.on("hit", function(player) {
-        if (player != gametime.user.position) {
+        if (player != gametime.player.position) {
           return;
         }
         health += -1;
         clearTimeout(healthUpgradeTimeout);
         healthUpgradeTimeout = setTimeout(() => { health = 100, document.querySelector("#hiteffect").style.opacity = 0, document.querySelector(".health").style.width = health + "%" }, 5000);
         if (health <= 0) {
-          gametime.run("eleminate", [gametime.user.position]);
+          gametime.run("eleminate", [gametime.player.position]);
         }
         if (health <= 50) {
           document.querySelector(".health-wrapper").style.boxShadow = "0px 0px 10px 7px #ff4444";
@@ -830,13 +815,13 @@
         let player = data.split(",")[1];
         let defaultY = data.split(",")[0];
         console.log(defaultY);
-        if (player == gametime.user.position) {
+        if (player == gametime.player.position) {
           return;
         }
         ((defaultY)=>{let t=.5;let h=setInterval(()=>{if(t<=0){return(clearInterval(h),(()=>{let t=0;let h=setInterval(()=>{if(otherPlayer.position.y<=defaultY){return(clearInterval(h))}(t+=.05);otherPlayer.position.y+=-t},25)})())}(t+=-.05);otherPlayer.position.y+=t},25)})(defaultY);
       });
       gametime.on("playerRotate", function(pos) {
-        if (pos.split(",")[3] == gametime.user.position) {
+        if (pos.split(",")[3] == gametime.player.position) {
           return;
         }
         otherPlayer.rotation.order = "YXZ";
@@ -847,7 +832,7 @@
       gametime.on("selectCharacter", function(data) {
         let character = data.split(",")[0];
         let player = data.split(",")[1];
-        if (player == gametime.user.position) {
+        if (player == gametime.player.position) {
           return;
         }
         otherSelectedCharacter = character;
@@ -855,7 +840,7 @@
       });
       gametime.on("endPlayerWalk", function(data) {
         let player = data.split(",")[6];
-        if (player == gametime.user.position) {
+        if (player == gametime.player.position) {
           return;
         }
         let a = mixer1.clipAction(characterAnimations[0]);
@@ -870,7 +855,7 @@
       gametime.on("playerWalk", function(data) {
         let player = data.split(",")[7];
         let e = data.split(",")[6];
-        if (player == gametime.user.position) {
+        if (player == gametime.player.position) {
           return;
         }
         let a = mixer1.clipAction(characterAnimations[0]);
@@ -892,7 +877,7 @@
       });
       gametime.onconnect = function() {
         gametime.run("connect");
-        gametime.run("selectCharacter", [(new URLSearchParams(location.search).get("character")||"mark-vi")+","+gametime.user.position+","+(localStorage["prefsArmorColor"]||"#fff")]);
+        gametime.run("selectCharacter", [(new URLSearchParams(location.search).get("character")||"mark-vi")+","+gametime.player.position+","+(localStorage["prefsArmorColor"]||"#fff")]);
 
         // Temporary fix (page won't load without this)
         createCharacter(localStorage["prefsArmorColor"] || "#fff");
@@ -978,7 +963,7 @@
       camera.rotation.order = "YXZ";
       document.addEventListener("mousemove", function(e) {
         if (!controls.isLocked) { return e.preventDefault() }
-        !isFreePlay && setTimeout(() => gametime.run("playerRotate", [camera.rotation.x+","+camera.rotation.y+","+camera.rotation.z+","+gametime.user.position]), 100);
+        !isFreePlay && setTimeout(() => gametime.run("playerRotate", [camera.rotation.x+","+camera.rotation.y+","+camera.rotation.z+","+gametime.player.position]), 100);
         document.querySelector(".radar").style.transform = `rotate(${-(()=>{const a=camera.rotation.y,t=a>0?a:2*Math.PI+a;return THREE.MathUtils.radToDeg(t)})()}deg)`;
       });
       currentMode = (new URLSearchParams(location.search).get("mode") || "Slayer").toLowerCase();
@@ -1061,7 +1046,7 @@
       otherCurrentWarthog = null;
       isWarthogMoving = false;
       function warthogEnterFunction(e, warthog) {
-        if(e.key=="t"){(isInWarthog=true,warthogMovements={},setInterval(()=>{(warthogMovements["ArrowUp"]||warthogMovements["ArrowDown"])?((gametime.run("moveWarthog",[gametime.user.position+","+warthogs.indexOf(currentVehicle)+","+currentVehicle.position.x+","+currentVehicle.position.y+","+currentVehicle.position.z+","+currentVehicle.rotation.x+","+currentVehicle.rotation.y+","+currentVehicle.rotation.z])),document.querySelector("#warthog-sound").play()):(document.querySelector("#warthog-sound").pause(),document.querySelector("#warthog-sound").currentTime=0);if(collision(currentVehicle,otherPlayer)||distanceTo(currentVehicle.position,otherPlayer.position)<=3){otherPlayer.position.y=1000,gametime.run("eleminate",[gametime.user.position==1?2:1])}if(warthogMovements["ArrowUp"]){currentVehicle.translateX(-vehicleAcc);vehicleAcc>=.1||(vehicleAcc+=.001)}if(warthogMovements["ArrowDown"]){currentVehicle.translateX(vehicleAcc);vehicleAcc>=.1||(vehicleAcc+=.001)}if(warthogMovements["ArrowLeft"]||warthogMovements["ArrowRight"]){(warthogMovements["ArrowUp"]||warthogMovements["ArrowDown"])&&currentVehicle.rotateY((warthogMovements["ArrowLeft"]?vehicleAcc/25:(warthogMovements["ArrowRight"]&&-(vehicleAcc/25))))}}),document.onkeydown=(e)=>{(e.key=="t"&&(isInWarthog=false,canFire=true,camera.rotation.order="YXZ",currentVehicle=null,camera.rotation.set(0,0,0),(document.onkeydown=(e)=>warthogEnterFunction(e,warthog)),scene.add(gun),scene.add(myPlayer),camera.translateX(1),walkAxisYLocked=true));warthogMovements[e.key]=true},document.onkeyup=(e)=>{vehicleAcc=0,warthogMovements[e.key]=false},isInWarthog=true,currentVehicle=warthog,camera.position.copy(currentVehicle.position),camera.rotation.copy(currentVehicle.rotation),camera.rotation.y+=Math.PI/2,camera.position.z+=.4,camera.position.y+=.5,walkAxisYLocked=false,canFire=false,scene.remove(gun),scene.remove(myPlayer))}
+        if(e.key=="t"){(isInWarthog=true,warthogMovements={},setInterval(()=>{(warthogMovements["ArrowUp"]||warthogMovements["ArrowDown"])?((gametime.run("moveWarthog",[gametime.player.position+","+warthogs.indexOf(currentVehicle)+","+currentVehicle.position.x+","+currentVehicle.position.y+","+currentVehicle.position.z+","+currentVehicle.rotation.x+","+currentVehicle.rotation.y+","+currentVehicle.rotation.z])),document.querySelector("#warthog-sound").play()):(document.querySelector("#warthog-sound").pause(),document.querySelector("#warthog-sound").currentTime=0);if(collision(currentVehicle,otherPlayer)||distanceTo(currentVehicle.position,otherPlayer.position)<=3){otherPlayer.position.y=1000,gametime.run("eleminate",[gametime.player.position==1?2:1])}if(warthogMovements["ArrowUp"]){currentVehicle.translateX(-vehicleAcc);vehicleAcc>=.1||(vehicleAcc+=.001)}if(warthogMovements["ArrowDown"]){currentVehicle.translateX(vehicleAcc);vehicleAcc>=.1||(vehicleAcc+=.001)}if(warthogMovements["ArrowLeft"]||warthogMovements["ArrowRight"]){(warthogMovements["ArrowUp"]||warthogMovements["ArrowDown"])&&currentVehicle.rotateY((warthogMovements["ArrowLeft"]?vehicleAcc/25:(warthogMovements["ArrowRight"]&&-(vehicleAcc/25))))}}),document.onkeydown=(e)=>{(e.key=="t"&&(isInWarthog=false,canFire=true,camera.rotation.order="YXZ",currentVehicle=null,camera.rotation.set(0,0,0),(document.onkeydown=(e)=>warthogEnterFunction(e,warthog)),scene.add(gun),scene.add(myPlayer),camera.translateX(1),walkAxisYLocked=true));warthogMovements[e.key]=true},document.onkeyup=(e)=>{vehicleAcc=0,warthogMovements[e.key]=false},isInWarthog=true,currentVehicle=warthog,camera.position.copy(currentVehicle.position),camera.rotation.copy(currentVehicle.rotation),camera.rotation.y+=Math.PI/2,camera.position.z+=.4,camera.position.y+=.5,walkAxisYLocked=false,canFire=false,scene.remove(gun),scene.remove(myPlayer))}
       }
       (()=>{setInterval(()=>{for(let i=0;i<warthogs.length;i++){let warthog=warthogs[i];map.children[i+1]=(()=>{let r=warthog.clone();r.visible=false;return r})();distanceTo(warthog.position,camera.position)<=3&&currentVehicle!=warthog&&!isInWarthog&&!warthog.obstructed?(showText("Hold ["+keyControls.interact.toUpperCase()+"] to drive warthog"),document.onkeydown=(e)=>(e.key=="t"&&warthogEnterFunction(e,warthog))):(!isTouchingOrdinance&&hideText())}},100)})();
       characterWasCreated = false;
@@ -1153,12 +1138,12 @@
       function bot() {
         let deathCooldown = false;
         isFreePlay = true;
-        let h=setInterval(()=>{for(let i=0;i<warthogs.length;i++){if(distanceTo(warthogs[i].position,otherPlayer.position)<=2){otherPlayer.position.copy(warthogs[i].position),otherCurrentWarthog=i.toString(),warthogs[i].lookAt(camera.position),warthogs[i].rotateY(Math.PI/2-.25),warthogs[i].translateX(-.05),distanceTo(warthogs[i].position,myPlayer.position)<=2&&gametime.run("eleminate",[gametime.user.position]),map.traverse(x=>{collision(warthogs[i],x)&&x!=myPlayer&&x!=gun&&x!=camera&&(currentMap=="GHOST"?(!x.name.includes("scene")&&!x.name.includes("Scene")&&!x.name.includes("root")&&!x.name.includes("Root")&&!/Sketchfab_model|BLD_L_gedungA_part1_1|BLD_L_gedungA_part2_2|Object_6|Object_8|Object_62|BAKE_29/gi.test(x.name)):true)&&(!x.name.includes("scene")&&!x.name.includes("Scene"))&&(typeof warthogs[i].getObjectByName(x.name)=="undefined")&&x.name!="Cube"&&!warthogs[i].obstructed&&(document.querySelector("#grenade_explosion").cloneNode().play(),crashWarthog(warthogs[i]),clearInterval(h))})}}});
+        let h=setInterval(()=>{for(let i=0;i<warthogs.length;i++){if(distanceTo(warthogs[i].position,otherPlayer.position)<=2){otherPlayer.position.copy(warthogs[i].position),otherCurrentWarthog=i.toString(),warthogs[i].lookAt(camera.position),warthogs[i].rotateY(Math.PI/2-.25),warthogs[i].translateX(-.05),distanceTo(warthogs[i].position,myPlayer.position)<=2&&gametime.run("eleminate",[gametime.player.position]),map.traverse(x=>{collision(warthogs[i],x)&&x!=myPlayer&&x!=gun&&x!=camera&&(currentMap=="GHOST"?(!x.name.includes("scene")&&!x.name.includes("Scene")&&!x.name.includes("root")&&!x.name.includes("Root")&&!/Sketchfab_model|BLD_L_gedungA_part1_1|BLD_L_gedungA_part2_2|Object_6|Object_8|Object_62|BAKE_29/gi.test(x.name)):true)&&(!x.name.includes("scene")&&!x.name.includes("Scene"))&&(typeof warthogs[i].getObjectByName(x.name)=="undefined")&&x.name!="Cube"&&!warthogs[i].obstructed&&(document.querySelector("#grenade_explosion").cloneNode().play(),crashWarthog(warthogs[i]),clearInterval(h))})}}});
         start();
         otherPlayer.position.set(0, -.9, 37);
         otherPlayer.rotation.set(0, 0, 0);
         gametime.on("endPlayerWalk", function(player) {});
-        gametime.run("syncCountdown", [gametime.user.position==1?2:1]);
+        gametime.run("syncCountdown", [gametime.player.position==1?2:1]);
         otherPlayer.maxshot = 4;
         let sync = setInterval(() => {
           if (didStart) {
@@ -1177,17 +1162,17 @@
             setTimeout(() => { wo = false }, 2000);
             setTimeout(() => { wi = false }, 1000);
             botshot=false;
-            setTimeout(() => { setInterval(() => { otherPlayer.lookAt(camera.position), otherPlayer.rotateY(Math.PI), otherPlayer.position.y=-.9, otherPlayer.rotation.set(0,otherPlayer.rotation.y,0), (deathCooldown||(distanceTo(otherPlayer.position,camera.position)<=20&&(document.body.appendChild(gunsounds.rifle.cloneNode()).play(),(()=>{let b = mixer1.clipAction(characterAnimations[0]);b.stop(),b.reset()})(),(new THREE.GLTFLoader).load("models/muzzle_flash.glb",(e=>{(e=e.scene).position.copy(otherPlayer.position),e.scale.set(.6,.6,.6),e.rotation.copy(otherPlayer.rotation),e.updateMatrix(),e.translateY(1.3),e.translateZ(-1),e.rotateY(.6),scene.add(e),setTimeout((()=>scene.remove(e)),50)})),otherPlayer.getObjectByName("WeaponConceptACE35Rglb").rotation.x+=.04,otherPlayer.getObjectByName("clavicle_r_039").rotation.y+=.1,setTimeout((()=>{otherPlayer.getObjectByName("WeaponConceptACE35Rglb").rotation.x+=-.04,otherPlayer.getObjectByName("clavicle_r_039").rotation.y+=-.1,setTimeout(()=>{let b = mixer1.clipAction(characterAnimations[0]);b.play()},400)}),50),(Math.floor(Math.random()*2)==1&&((e)=>{for(let i=0;i<e;i++){gametime.run("hit",[gametime.user.position])}})(20))))) }, 2000) }, 8000);
+            setTimeout(() => { setInterval(() => { otherPlayer.lookAt(camera.position), otherPlayer.rotateY(Math.PI), otherPlayer.position.y=-.9, otherPlayer.rotation.set(0,otherPlayer.rotation.y,0), (deathCooldown||(distanceTo(otherPlayer.position,camera.position)<=20&&(document.body.appendChild(gunsounds.rifle.cloneNode()).play(),(()=>{let b = mixer1.clipAction(characterAnimations[0]);b.stop(),b.reset()})(),(new THREE.GLTFLoader).load("models/muzzle_flash.glb",(e=>{(e=e.scene).position.copy(otherPlayer.position),e.scale.set(.6,.6,.6),e.rotation.copy(otherPlayer.rotation),e.updateMatrix(),e.translateY(1.3),e.translateZ(-1),e.rotateY(.6),scene.add(e),setTimeout((()=>scene.remove(e)),50)})),otherPlayer.getObjectByName("WeaponConceptACE35Rglb").rotation.x+=.04,otherPlayer.getObjectByName("clavicle_r_039").rotation.y+=.1,setTimeout((()=>{otherPlayer.getObjectByName("WeaponConceptACE35Rglb").rotation.x+=-.04,otherPlayer.getObjectByName("clavicle_r_039").rotation.y+=-.1,setTimeout(()=>{let b = mixer1.clipAction(characterAnimations[0]);b.play()},400)}),50),(Math.floor(Math.random()*2)==1&&((e)=>{for(let i=0;i<e;i++){gametime.run("hit",[gametime.player.position])}})(20))))) }, 2000) }, 8000);
             otherPlayer.position.copy(warthogs[Math.floor(Math.random()*2)].position);
             gametime.on("hit", function(player) {
-              if (player != gametime.user.position) {
+              if (player != gametime.player.position) {
                 if (botshot) {
                   return;
                 }
                 botshot = true;
                 setTimeout(() => { botshot = false }, 500);
                 if (otherPlayer.maxshot <= 0) {
-                  (gametime.run("eleminate", [gametime.user.position==1?2:1]), cd = false, setTimeout(() => { cd = true }, 1000));
+                  (gametime.run("eleminate", [gametime.player.position==1?2:1]), cd = false, setTimeout(() => { cd = true }, 1000));
                   return;
                 }
                 otherPlayer.maxshot--;
@@ -1197,7 +1182,7 @@
               clearTimeout(healthUpgradeTimeout);
               healthUpgradeTimeout = setTimeout(() => { health = 100 }, 5000);
               if (health <= 0) {
-                gametime.run("eleminate", [gametime.user.position]);
+                gametime.run("eleminate", [gametime.player.position]);
               }
               if (health <= 50) {
                 document.querySelector(".health-wrapper").style.boxShadow = "0px 0px 10px 7px #ff4444";
@@ -1224,7 +1209,7 @@
               setTimeout(() => { r = false }, 1000);
               let q = Math.floor(Math.random()*2);
               document.querySelector("#death3").play();
-              if (player != gametime.user.position) {
+              if (player != gametime.player.position) {
                 !r && (score1++, r=true);
                 GameOver();
                 scene.remove(otherPlayer);
@@ -1266,7 +1251,7 @@
               scene.remove(myPlayer);
               document.querySelector(".ui").style.visibility = "hidden";
               let i = setInterval(() => {
-                t <= 0 ? (clearInterval(i), respawn(spawnPoint), gametime.run("respawn", [gametime.user.position + "," + spawnPoint.join(",")])) : t--;
+                t <= 0 ? (clearInterval(i), respawn(spawnPoint), gametime.run("respawn", [gametime.player.position + "," + spawnPoint.join(",")])) : t--;
                 document.querySelector(".swal-text").textContent = "You will respawn in " + t + " seconds...";
               }, 1000);
             });
@@ -1343,7 +1328,7 @@
           let h = setInterval(()=>camera.rotateX(-.2),200);
           setTimeout(()=>(clearInterval(h),clearInterval(f)),1000);
           document.querySelector("#grenade_explosion").cloneNode().play();
-          gametime.run("hit", [gametime.user.position]);
+          gametime.run("hit", [gametime.player.position]);
           warthog.obstructed = true;
         }
       }
@@ -1424,7 +1409,7 @@
             closeOnSpaceKey: false,
             closeOnClickOutside: false
           });
-          gametime.run("syncCountdown", [gametime.user.position]);
+          gametime.run("syncCountdown", [gametime.player.position]);
           document.querySelector("#countdown").play();
           let sync = setInterval(() => {
             if (countdown) {
@@ -1466,7 +1451,7 @@
       setInterval(() => {
         if (!didStart) {
           defaultY = .35;
-          if (gametime.user && gametime.user.position == 1) {
+          if (gametime.player && gametime.player.position == 1) {
             if(currentMap=="GHOST"){
             camera.position.set(-18,.35,0);
             camera.rotation.set(0,-Math.PI/2,0);
@@ -1474,7 +1459,7 @@
             camera.position.set(0,.35,8);
             camera.rotation.set(0,-Math.PI,0);
             }
-          } else if (gametime.user && gametime.user.position == 2) {
+          } else if (gametime.player && gametime.player.position == 2) {
             if(currentMap=="GHOST"){
             camera.position.set(50,.35,0);
             camera.rotation.set(0,-Math.PI/2,0);
@@ -1687,7 +1672,7 @@
         canFire = true;
       }
       function blowUpWarthog(warthog) {
-        for(let i=0;i<3;i++){(()=>{let y=warthog;let e=new THREE.Mesh(new THREE.CircleGeometry(2,30),new THREE.MeshBasicMaterial({color:16777215,map:(new THREE.TextureLoader).load("images/textures/explosion.png"),transparent:!0}));scene.add(e);let g=document.querySelector("#grenade_explosion").cloneNode();(distanceTo(camera.position,y.position)<=4?(gametime.run("eleminate",[gametime.user.position]),document.querySelector("#hiteffect").style.opacity=1):(distanceTo(otherPlayer.position,y.position)<=4&&gametime.run("eleminate",[gametime.user.position==1?2:1])));let u=(1-(distanceTo(y.position,camera.position)/5))+.2;((u<=0&&(u=.2)),(u>=1&&(u=1)));g.volume=u;g.play();e.position.copy(y.position),e.updateMatrix(),e.lookAt(camera.position),e.translateY(2);let t=setInterval((()=>{e.translateY(.005),e.scale.set(e.scale.x+.3,e.scale.y+.3,e.scale.z+.3),e.material.opacity<0||(e.material.opacity+=-.05)}))})()}
+        for(let i=0;i<3;i++){(()=>{let y=warthog;let e=new THREE.Mesh(new THREE.CircleGeometry(2,30),new THREE.MeshBasicMaterial({color:16777215,map:(new THREE.TextureLoader).load("images/textures/explosion.png"),transparent:!0}));scene.add(e);let g=document.querySelector("#grenade_explosion").cloneNode();(distanceTo(camera.position,y.position)<=4?(gametime.run("eleminate",[gametime.player.position]),document.querySelector("#hiteffect").style.opacity=1):(distanceTo(otherPlayer.position,y.position)<=4&&gametime.run("eleminate",[gametime.player.position==1?2:1])));let u=(1-(distanceTo(y.position,camera.position)/5))+.2;((u<=0&&(u=.2)),(u>=1&&(u=1)));g.volume=u;g.play();e.position.copy(y.position),e.updateMatrix(),e.lookAt(camera.position),e.translateY(2);let t=setInterval((()=>{e.translateY(.005),e.scale.set(e.scale.x+.3,e.scale.y+.3,e.scale.z+.3),e.material.opacity<0||(e.material.opacity+=-.05)}))})()}
         scene.remove(warthog);
         warthog.position.y = 100000;
       }
@@ -1733,12 +1718,12 @@
           (()=>{let e=new THREE.Mesh(new THREE.CircleGeometry((/sniper|shotgun/gi.test(currentWeapon)?.07:(currentWeapon=="rocket"?.12:.04)),20),new THREE.MeshBasicMaterial({map:textures["hole"],transparent:true}));e.lookAt(camera.position),e.position.copy(camera.position),e.rotation.copy(j.rotation),e.updateMatrix(),e.translateZ(-2);let f=setInterval(()=>{map.traverse((x)=>{((collision(e,x)&&x instanceof THREE.Mesh&&x!=gun&&x!=e))&&(x instanceof THREE.Mesh&&(currentMap=="GHOST"?(!x.name.includes("scene")&&!x.name.includes("Scene")&&!x.name.includes("root")&&!x.name.includes("Root")&&!/Sketchfab_model|BLD_L_gedungA_part1_1|BLD_L_gedungA_part2_2|Object_6|Object_8|Object_62|BAKE_29/gi.test(x.name)):true)&&scene.add(e),(()=>{for(let i=0;i<warthogs.length;i++){(x.name.includes("Warthog")||(typeof warthogs[i].getObjectByName(x.name)!="undefined"))&&(warthogs[i].maxshot<=0||(currentWeapon=="rocket")?blowUpWarthog(warthogs[i]):warthogs[i].maxshot+=-(currentWeapon=="railgun"?50:1))}})(),((x.name.includes("Container")||x.name.includes("Warthog"))&&!hitSoundPlay&&(hitSoundPlay=true,(()=>{let g=document.querySelector("#ricochet"+(Math.floor(Math.random()*3)+1)).cloneNode();let u=(1-(distanceTo(e.position,camera.position)/5));((u<=0&&(u=0)),(u>=1&&(u=1)));g.volume=u;g.play()})()),setTimeout(()=>{hitSoundPlay=false},100)),clearInterval(f))}),e.translateZ(-.125)},!/assault|uzi/gi.test(currentWeapon)?0:100);setTimeout(()=>scene.remove(e),10000)})();
           !/assault|uzi/gi.test(currentWeapon)&&currentPerformance>50&&Math.floor(Math.random()*2)==1&&(()=>{let e=new THREE.Mesh(new THREE.CircleGeometry(.5,30),new THREE.MeshBasicMaterial({map:textures["smoke"],transparent:!0}));e.position.copy(gun.position),e.rotation.copy(gun.rotation),e.updateMatrix(),scene.add(e),e.translateY(1.2),e.translateZ(-.5),e.translateX(.05),e.lookAt(camera.position);let t=setInterval((()=>{e.translateY(.0025),e.material.opacity<0||(e.material.opacity+=-.025)}));setTimeout((()=>clearInterval(t)),6000)})();
           if (currentWeapon == "rocket" || currentWeapon == "railgun") {
-            (()=>{let y=new THREE.Mesh(new THREE.CylinderGeometry(.1,.1,1),new THREE.MeshPhongMaterial({color:0x555555,shininess:1}));y.castShadow=true,y.receiveShadow=true,y.position.copy(gun.position),y.rotation.copy(gun.rotation),y.updateMatrix(),y.rotateY(.075),y.rotateX(Math.PI/2),y.translateY(-2),y.translateZ(-.65),y.translateX(.2);let f=setInterval(()=>{map.traverse((x)=>{if(collision(y,x)&&x!=gun&&(currentMap=="GHOST"?(!x.name.includes("scene")&&!x.name.includes("Scene")&&!x.name.includes("root")&&!x.name.includes("Root")&&!/Sketchfab_model|BLD_L_gedungA_part1_1|BLD_L_gedungA_part2_2|Object_6|Object_8|Object_62|BAKE_29/gi.test(x.name)):true)&&(!x.name.includes("scene")&&!x.name.includes("Scene"))&&x!=y&&x!=camera&&x.isObject3D){console.log(x),scene.remove(y),(()=>{let e=new THREE.Mesh(new THREE.CircleGeometry(2,30),new THREE.MeshBasicMaterial({color:16777215,map:(new THREE.TextureLoader).load("images/textures/explosion.png"),transparent:!0}));scene.add(e);let g=document.querySelector("#grenade_explosion").cloneNode();(distanceTo(camera.position,y.position)<=4?(gametime.run("eleminate",[gametime.user.position]),document.querySelector("#hiteffect").style.opacity=1):(distanceTo(otherPlayer.position,y.position)<=4&&gametime.run("eleminate",[gametime.user.position==1?2:1])));let u=(1-(distanceTo(y.position,camera.position)/5))+.2;((u<=0&&(u=.2)),(u>=1&&(u=1)));g.volume=u;g.play();e.position.copy(y.position),e.updateMatrix(),e.lookAt(camera.position),e.translateY(2);let t=setInterval((()=>{e.translateY(.005),e.scale.set(e.scale.x+.3,e.scale.y+.3,e.scale.z+.3),e.material.opacity<0||(e.material.opacity+=-.1)}))})(),clearInterval(f)}});y.translateY(-1)});currentWeapon=="rocket"&&scene.add(y)})();
+            (()=>{let y=new THREE.Mesh(new THREE.CylinderGeometry(.1,.1,1),new THREE.MeshPhongMaterial({color:0x555555,shininess:1}));y.castShadow=true,y.receiveShadow=true,y.position.copy(gun.position),y.rotation.copy(gun.rotation),y.updateMatrix(),y.rotateY(.075),y.rotateX(Math.PI/2),y.translateY(-2),y.translateZ(-.65),y.translateX(.2);let f=setInterval(()=>{map.traverse((x)=>{if(collision(y,x)&&x!=gun&&(currentMap=="GHOST"?(!x.name.includes("scene")&&!x.name.includes("Scene")&&!x.name.includes("root")&&!x.name.includes("Root")&&!/Sketchfab_model|BLD_L_gedungA_part1_1|BLD_L_gedungA_part2_2|Object_6|Object_8|Object_62|BAKE_29/gi.test(x.name)):true)&&(!x.name.includes("scene")&&!x.name.includes("Scene"))&&x!=y&&x!=camera&&x.isObject3D){console.log(x),scene.remove(y),(()=>{let e=new THREE.Mesh(new THREE.CircleGeometry(2,30),new THREE.MeshBasicMaterial({color:16777215,map:(new THREE.TextureLoader).load("images/textures/explosion.png"),transparent:!0}));scene.add(e);let g=document.querySelector("#grenade_explosion").cloneNode();(distanceTo(camera.position,y.position)<=4?(gametime.run("eleminate",[gametime.player.position]),document.querySelector("#hiteffect").style.opacity=1):(distanceTo(otherPlayer.position,y.position)<=4&&gametime.run("eleminate",[gametime.player.position==1?2:1])));let u=(1-(distanceTo(y.position,camera.position)/5))+.2;((u<=0&&(u=.2)),(u>=1&&(u=1)));g.volume=u;g.play();e.position.copy(y.position),e.updateMatrix(),e.lookAt(camera.position),e.translateY(2);let t=setInterval((()=>{e.translateY(.005),e.scale.set(e.scale.x+.3,e.scale.y+.3,e.scale.z+.3),e.material.opacity<0||(e.material.opacity+=-.1)}))})(),clearInterval(f)}});y.translateY(-1)});currentWeapon=="rocket"&&scene.add(y)})();
           }
           /sniper|shotgun/gi.test(currentWeapon)&&(new THREE.GLTFLoader).load("models/muzzle_flash.glb",(e)=>{e=e.scene;e.position.copy(camera.position),e.scale.set(.6,.6,.6),e.rotation.copy(camera.rotation),e.updateMatrix(),e.translateZ(-1.5),e.rotateY(.6),scene.add(e),setTimeout(()=>scene.remove(e),50)});
-          gametime.run("shot",[currentWeapon+","+epos.x+","+epos.y+","+epos.z+","+gametime.user.position]);
+          gametime.run("shot",[currentWeapon+","+epos.x+","+epos.y+","+epos.z+","+gametime.player.position]);
           if (intersection != null && intersection.object == otherPlayerFollower) {
-            for(let i=0;i<addedDamage;i++){gametime.run("hit",[gametime.user.position==1?2:1])}
+            for(let i=0;i<addedDamage;i++){gametime.run("hit",[gametime.player.position==1?2:1])}
           }
         }, 50);
         /rifle|pistol|sniper|shotgun|rocket/gi.test(currentWeapon)&&(canFire=false);
@@ -1763,7 +1748,7 @@
         if (e.key == "ArrowUp") {
           isWalkingForward = true;
         }
-        !isFreePlay && (e.key.startsWith("Arrow") && !e.repeat && gametime.run("playerWalk",[camera.position.x+","+camera.position.y+","+camera.position.z+","+camera.rotation.x+","+camera.rotation.y+","+camera.rotation.z+","+e.key+","+gametime.user.position]));
+        !isFreePlay && (e.key.startsWith("Arrow") && !e.repeat && gametime.run("playerWalk",[camera.position.x+","+camera.position.y+","+camera.position.z+","+camera.rotation.x+","+camera.rotation.y+","+camera.rotation.z+","+e.key+","+gametime.player.position]));
         if (e.key.startsWith("Arrow") && !e.repeat) {
           document.querySelector("#walking").play();
           keyThatStartedWalking = e.key;
@@ -1818,7 +1803,7 @@
         }
         if (e.key == keyControls.jump && !isJumping) {
           (()=>{let waswalking=isWalkingForward||isWalkingBackward||isWalkingLeft||isWalkingRight;document.querySelector("#walking").pause();isJumping=true;walkAxisYLocked=false;let t=.5;let h=setInterval(()=>{if(t<=0){return(clearInterval(h),(()=>{let t=0;let h=setInterval(()=>{if(camera.position.y<=defaultY){return(isJumping=false,clearInterval(h),walkAxisYLocked=true,waswalking&&document.querySelector("#walking").play())}(t+=.05);camera.position.y+=-t},25)})())}(t+=-.05);camera.position.y+=t},25)})();
-          gametime.run("playerJump",[(defaultY-.35)+","+gametime.user.position]);
+          gametime.run("playerJump",[(defaultY-.35)+","+gametime.player.position]);
         }
         if (e.key == keyControls.switchWeapon && !e.repeat) {
           currentWeaponPosition == "secondary" ? currentWeaponPosition = "primary" : currentWeaponPosition = "secondary";
@@ -1836,7 +1821,7 @@
           melee = true;
           gunMeleeRotationY += .1;
           scene.add(gun);
-          distanceTo(otherPlayer.position, gun.position) <= 3 && (() => { for (let i = 0; i < 50; i++) { gametime.run("hit", [gametime.user.position == 2 ? 1 : 2]); } })();
+          distanceTo(otherPlayer.position, gun.position) <= 3 && (() => { for (let i = 0; i < 50; i++) { gametime.run("hit", [gametime.player.position == 2 ? 1 : 2]); } })();
           let g = setInterval(() => {
             if (gunMeleeRotationY <= 1) {
               return gunMeleeRotationY += .05;
@@ -1878,7 +1863,7 @@
             document.querySelector("#walking").currentTime = 0;
             keyThatStartedWalking = null;
             lockIntersection = false;
-            for(let i=0;i<2;i++){gametime.run("endPlayerWalk",[camera.position.x+","+camera.position.y+","+camera.position.z+","+camera.rotation.x+","+camera.rotation.y+","+camera.rotation.z+","+gametime.user.position])}
+            for(let i=0;i<2;i++){gametime.run("endPlayerWalk",[camera.position.x+","+camera.position.y+","+camera.position.z+","+camera.rotation.x+","+camera.rotation.y+","+camera.rotation.z+","+gametime.player.position])}
             let a = (currentWeapon!="rifle"&&currentWeapon!="pistol")?mixers[weaponDefs.indexOf(currentWeapon)].clipAction(gunsAnimations[weaponDefs.indexOf(currentWeapon)][1]):((currentWeapon == "rifle" || currentWeapon == "sniper" || currentWeapon == "assault") ? mixers[weaponDefs.indexOf(currentWeapon)] : mixer3).clipAction((currentWeapon == "rifle" ? gunAnimations : secondGunAnimations)[1]);
             a.stop();
             let b = mixer2.clipAction(myCharacterAnimations[0]);
@@ -1902,7 +1887,7 @@
       (() => { let loader=new THREE.TextureLoader;loader.load("images/clouds"+(currentMap=="CARGO"?"2":"1")+".png",(function(e){var a=new THREE.SphereGeometry(500,60,40),o=new THREE.MeshBasicMaterial({map:e,side:THREE.DoubleSide});a.scale(-1,1,1);d=new THREE.Mesh(a,o);sky=d;sky.material.map.generateMipmaps=!1,sky.material.map.minFilter=THREE.LinearMipMapLinearFilter,sky.material.map.needsUpdate=!0,sky.rotation.y=-.2,scene.add(d),d.position.set(0,0,0)})); })();
       gameControl.on("connect", (controller) => {
         window.controller = controller;
-        lookSensitivity=.003;lookAcc=0;lookMax=.1;(()=>{let d=false;dl=!1,setInterval((()=>{let e;-1==navigator.getGamepads()[0].axes[0]&&(dl&&document.dispatchEvent(new KeyboardEvent("keydown",{key:"ArrowLeft"})),dl=!0,e=setInterval((()=>{if(-1!=navigator.getGamepads()[0].axes[0])return document.dispatchEvent(new KeyboardEvent("keyup",{key:"ArrowRight"})),document.dispatchEvent(new KeyboardEvent("keyup",{key:"ArrowLeft"})),dl=!1,clearInterval(e)})))})),dl=!1,setInterval((()=>{let e;1==navigator.getGamepads()[0].axes[0]&&(dl&&document.dispatchEvent(new KeyboardEvent("keydown",{key:"ArrowRight"})),dl=!0,e=setInterval((()=>{if(1!=navigator.getGamepads()[0].axes[0])return document.dispatchEvent(new KeyboardEvent("keyup",{key:"ArrowLeft"})),document.dispatchEvent(new KeyboardEvent("keyup",{key:"ArrowRight"})),dl=!1,clearInterval(e)})))})),controller.on("right0",(()=>{document.dispatchEvent(new KeyboardEvent("keydown",{key:"ArrowDown"}))})).before("right0",(()=>{})).after("right0",(()=>{document.dispatchEvent(new KeyboardEvent("keyup",{key:"ArrowDown"}))})),controller.on("left0",(()=>{document.dispatchEvent(new KeyboardEvent("keydown",{key:"ArrowUp"}))})).before("left0",(()=>{})).after("left0",(()=>{document.dispatchEvent(new KeyboardEvent("keyup",{key:"ArrowUp"}))})),controller.on("button16",(()=>{})).before("button16",()=>{document.dispatchEvent(new KeyboardEvent("keydown",{key:keyControls.shoot}))}).after("button16",()=>{document.dispatchEvent(new KeyboardEvent("keyup",{key:keyControls.shoot}))}),controller.on("l1",(()=>{})).before("l1",(()=>{document.dispatchEvent(new KeyboardEvent("keydown",{key:keyControls.switchWeapon}))}))})(),controller.on('up0',()=>{camera.rotation.y+=lookAcc;lookAcc>=lookMax||(lookAcc+=(lookSensitivity)),gametime.run("playerRotate", [camera.rotation.x+","+camera.rotation.y+","+camera.rotation.z+","+gametime.user.position])}).before('up0',()=>{camera.rotation.y+=lookAcc;lookAcc>=lookMax||(lookAcc+=(lookSensitivity)),gametime.run("playerRotate", [camera.rotation.x+","+camera.rotation.y+","+camera.rotation.z+","+gametime.user.position])}).after('up0',()=>{lookAcc=0}),controller.on('down0',()=>{camera.rotation.y+=-lookAcc;lookAcc>=lookMax||(lookAcc+=(lookSensitivity)),gametime.run("playerRotate", [camera.rotation.x+","+camera.rotation.y+","+camera.rotation.z+","+gametime.user.position])}).before('down0',()=>{camera.rotation.y+=-lookAcc;lookAcc>=lookMax||(lookAcc+=(lookSensitivity)),gametime.run("playerRotate", [camera.rotation.x+","+camera.rotation.y+","+camera.rotation.z+","+gametime.user.position])}).after('down0',()=>{lookAcc=0}),controller.on('left1',()=>{camera.rotation.x+=lookAcc;lookAcc>=lookMax||(lookAcc+=(lookSensitivity)),gametime.run("playerRotate", [camera.rotation.x+","+camera.rotation.y+","+camera.rotation.z+","+gametime.user.position])}).before('left1',()=>{camera.rotation.x+=lookAcc;lookAcc>=lookMax||(lookAcc+=(lookSensitivity)),gametime.run("playerRotate", [camera.rotation.x+","+camera.rotation.y+","+camera.rotation.z+","+gametime.user.position])}).after('left1',()=>{lookAcc=0}),controller.on('right1',()=>{camera.rotation.x+=-lookAcc;lookAcc>=lookMax||(lookAcc+=(lookSensitivity)),gametime.run("playerRotate", [camera.rotation.x+","+camera.rotation.y+","+camera.rotation.z+","+gametime.user.position])}).before('right1',()=>{camera.rotation.x+=-lookAcc;lookAcc>=lookMax||(lookAcc+=(lookSensitivity)),gametime.run("playerRotate", [camera.rotation.x+","+camera.rotation.y+","+camera.rotation.z+","+gametime.user.position])}).after('right1',()=>{lookAcc=0}),controller.on('button0',()=>{}).before('button0',()=>{document.dispatchEvent(new KeyboardEvent("keydown",{key:keyControls.jump}))}).after('button0',()=>{}),controller.on('button1',()=>{}).before('button1',()=>{document.dispatchEvent(new KeyboardEvent("keydown",{key:keyControls.punch}))}).after('button1',()=>{}),controller.on('button14',()=>{}).before('button14',()=>{isZoomed?document.dispatchEvent(new KeyboardEvent("keydown",{key:keyControls.zoomOut})):document.dispatchEvent(new KeyboardEvent("keydown",{key:keyControls.zoomIn}))}).after('button14',()=>{}),controller.on('button7',()=>{}).before('button7',()=>{isTouchingOrdinance?document.dispatchEvent(new KeyboardEvent("keydown",{key:keyControls.interact})):(!isReloading&&document.dispatchEvent(new KeyboardEvent("keydown",{key:keyControls.reload})))}).after('button7',()=>{}),controller.on('button15',()=>{}).before('button15',()=>{document.dispatchEvent(new KeyboardEvent("keydown",{key:keyControls.throwGrenade}))}).after('button15',()=>{}),controller.on('button11',()=>{}).before('button11',()=>{document.dispatchEvent(new KeyboardEvent("keydown",{key:keyControls.pause}))}).after('button11',()=>{});
+        lookSensitivity=.003;lookAcc=0;lookMax=.1;(()=>{let d=false;dl=!1,setInterval((()=>{let e;-1==navigator.getGamepads()[0].axes[0]&&(dl&&document.dispatchEvent(new KeyboardEvent("keydown",{key:"ArrowLeft"})),dl=!0,e=setInterval((()=>{if(-1!=navigator.getGamepads()[0].axes[0])return document.dispatchEvent(new KeyboardEvent("keyup",{key:"ArrowRight"})),document.dispatchEvent(new KeyboardEvent("keyup",{key:"ArrowLeft"})),dl=!1,clearInterval(e)})))})),dl=!1,setInterval((()=>{let e;1==navigator.getGamepads()[0].axes[0]&&(dl&&document.dispatchEvent(new KeyboardEvent("keydown",{key:"ArrowRight"})),dl=!0,e=setInterval((()=>{if(1!=navigator.getGamepads()[0].axes[0])return document.dispatchEvent(new KeyboardEvent("keyup",{key:"ArrowLeft"})),document.dispatchEvent(new KeyboardEvent("keyup",{key:"ArrowRight"})),dl=!1,clearInterval(e)})))})),controller.on("right0",(()=>{document.dispatchEvent(new KeyboardEvent("keydown",{key:"ArrowDown"}))})).before("right0",(()=>{})).after("right0",(()=>{document.dispatchEvent(new KeyboardEvent("keyup",{key:"ArrowDown"}))})),controller.on("left0",(()=>{document.dispatchEvent(new KeyboardEvent("keydown",{key:"ArrowUp"}))})).before("left0",(()=>{})).after("left0",(()=>{document.dispatchEvent(new KeyboardEvent("keyup",{key:"ArrowUp"}))})),controller.on("button16",(()=>{})).before("button16",()=>{document.dispatchEvent(new KeyboardEvent("keydown",{key:keyControls.shoot}))}).after("button16",()=>{document.dispatchEvent(new KeyboardEvent("keyup",{key:keyControls.shoot}))}),controller.on("l1",(()=>{})).before("l1",(()=>{document.dispatchEvent(new KeyboardEvent("keydown",{key:keyControls.switchWeapon}))}))})(),controller.on('up0',()=>{camera.rotation.y+=lookAcc;lookAcc>=lookMax||(lookAcc+=(lookSensitivity)),gametime.run("playerRotate", [camera.rotation.x+","+camera.rotation.y+","+camera.rotation.z+","+gametime.player.position])}).before('up0',()=>{camera.rotation.y+=lookAcc;lookAcc>=lookMax||(lookAcc+=(lookSensitivity)),gametime.run("playerRotate", [camera.rotation.x+","+camera.rotation.y+","+camera.rotation.z+","+gametime.player.position])}).after('up0',()=>{lookAcc=0}),controller.on('down0',()=>{camera.rotation.y+=-lookAcc;lookAcc>=lookMax||(lookAcc+=(lookSensitivity)),gametime.run("playerRotate", [camera.rotation.x+","+camera.rotation.y+","+camera.rotation.z+","+gametime.player.position])}).before('down0',()=>{camera.rotation.y+=-lookAcc;lookAcc>=lookMax||(lookAcc+=(lookSensitivity)),gametime.run("playerRotate", [camera.rotation.x+","+camera.rotation.y+","+camera.rotation.z+","+gametime.player.position])}).after('down0',()=>{lookAcc=0}),controller.on('left1',()=>{camera.rotation.x+=lookAcc;lookAcc>=lookMax||(lookAcc+=(lookSensitivity)),gametime.run("playerRotate", [camera.rotation.x+","+camera.rotation.y+","+camera.rotation.z+","+gametime.player.position])}).before('left1',()=>{camera.rotation.x+=lookAcc;lookAcc>=lookMax||(lookAcc+=(lookSensitivity)),gametime.run("playerRotate", [camera.rotation.x+","+camera.rotation.y+","+camera.rotation.z+","+gametime.player.position])}).after('left1',()=>{lookAcc=0}),controller.on('right1',()=>{camera.rotation.x+=-lookAcc;lookAcc>=lookMax||(lookAcc+=(lookSensitivity)),gametime.run("playerRotate", [camera.rotation.x+","+camera.rotation.y+","+camera.rotation.z+","+gametime.player.position])}).before('right1',()=>{camera.rotation.x+=-lookAcc;lookAcc>=lookMax||(lookAcc+=(lookSensitivity)),gametime.run("playerRotate", [camera.rotation.x+","+camera.rotation.y+","+camera.rotation.z+","+gametime.player.position])}).after('right1',()=>{lookAcc=0}),controller.on('button0',()=>{}).before('button0',()=>{document.dispatchEvent(new KeyboardEvent("keydown",{key:keyControls.jump}))}).after('button0',()=>{}),controller.on('button1',()=>{}).before('button1',()=>{document.dispatchEvent(new KeyboardEvent("keydown",{key:keyControls.punch}))}).after('button1',()=>{}),controller.on('button14',()=>{}).before('button14',()=>{isZoomed?document.dispatchEvent(new KeyboardEvent("keydown",{key:keyControls.zoomOut})):document.dispatchEvent(new KeyboardEvent("keydown",{key:keyControls.zoomIn}))}).after('button14',()=>{}),controller.on('button7',()=>{}).before('button7',()=>{isTouchingOrdinance?document.dispatchEvent(new KeyboardEvent("keydown",{key:keyControls.interact})):(!isReloading&&document.dispatchEvent(new KeyboardEvent("keydown",{key:keyControls.reload})))}).after('button7',()=>{}),controller.on('button15',()=>{}).before('button15',()=>{document.dispatchEvent(new KeyboardEvent("keydown",{key:keyControls.throwGrenade}))}).after('button15',()=>{}),controller.on('button11',()=>{}).before('button11',()=>{document.dispatchEvent(new KeyboardEvent("keydown",{key:keyControls.pause}))}).after('button11',()=>{});
       });
       if(currentMap=="CARGO"){
       createWeapon("sniper",{x:0,y:0,z:20});
@@ -1938,6 +1923,7 @@
           document.querySelector(".swal-overlay").style.zIndex = "999999";
         }
       }, 50000);
+      gametime.connect();
     </script>
   </body>
 </html>
